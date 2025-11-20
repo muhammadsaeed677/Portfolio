@@ -44,7 +44,7 @@ const Header = () => {
     }`}>
       <nav className="container mx-auto px-6">
         <div className="flex justify-between items-center">
-          {/* Logo with enhanced animation */}
+          {/* Logo with image */}
           <a 
             href="#home" 
             className="group relative"
@@ -53,24 +53,33 @@ const Header = () => {
             <div className={`
               text-2xl font-bold transition-all duration-500 transform
               ${isScrolled ? 'text-gray-800' : 'text-blue-700'}
-              group-hover:text-blue-600 group-hover:scale-110
+              group-hover:text-blue-600
               flex items-center gap-2
             `}>
               <div className={`
-                w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500
+                w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 overflow-hidden
                 ${isScrolled 
-                  ? 'bg-blue-100 group-hover:bg-blue-600 group-hover:rotate-12' 
-                  : 'bg-white/20 group-hover:bg-blue-600 group-hover:rotate-12'
+                  ? 'bg-blue-100 group-hover:bg-blue-200' 
+                  : 'bg-white/20 group-hover:bg-white/40'
                 }
-                group-hover:text-white
+                border-2 border-blue-500/30 group-hover:border-blue-500/60
+                group-hover:scale-110 group-hover:rotate-12
               `}>
-                <span className={`
-                  transition-all duration-300
-                  ${isScrolled ? 'text-blue-600' : 'text-gray-700'}
-                  group-hover:text-white group-hover:scale-110
-                `}>
+                {/* Logo Image */}
+                <img 
+                  src="/logo.png" // Use forward slash for public folder
+                  alt="Muhammad Saeed - MERN Stack Developer"
+                  className="w-10 h-10 object-cover rounded-full transition-all duration-300 group-hover:scale-105"
+                  onError={(e) => {
+                    // Fallback if image doesn't load
+                    e.target.style.display = 'none';
+                    e.target.nextSibling.style.display = 'flex';
+                  }}
+                />
+                {/* Fallback text if image fails to load */}
+                <div className="hidden items-center justify-center w-full h-full text-sm font-bold text-blue-600">
                   MS
-                </span>
+                </div>
               </div>
               <span className="hidden sm:block transition-all duration-300 opacity-100 group-hover:opacity-0">
                 Portfolio
